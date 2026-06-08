@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti, Liliana</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-pink: #f8b4d0;
+            --soft-purple: #e8d5f2;
+            --lavender: #d4c5e8;
+            --light-cream: #fef9f5;
+            --gold-accent: #d4af37;
+            --text-dark: #5a4a6f;
+            --rose-light: #fce4ec;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--light-cream) 0%, var(--soft-purple) 50%, var(--rose-light) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+            color: var(--text-dark);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                -45deg,
+                #fef9f5,
+                #e8d5f2,
+                #fce4ec,
+                #f8b4d0
+            );
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Partículas flotantes */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle::before {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(248, 180, 208, 0.8), rgba(248, 180, 208, 0));
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Control de música */
+        .music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 200;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(248, 180, 208, 0.3);
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary-pink);
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(248, 180, 208, 0.5);
+        }
+
+        .music-control.playing {
+            animation: musicPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes musicPulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(248, 180, 208, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 8px rgba(248, 180, 208, 0.2);
+            }
+        }
+
+        .music-control-icon {
+            font-size: 24px;
+        }
+
+        .flowers-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+            width: 100%;
+            animation: floatIn 1s ease-out forwards;
+        }
+
+        @keyframes floatIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Contenedor de flores SVG */
+        .flowers-container {
+            position: relative;
+            width: 100%;
+            max-width: 320px;
+            height: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .flowers-bouquet {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15));
+            animation: softFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes softFloat {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        /* Pétalos individuales */
+        .petal {
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.1));
+        }
+
+        .petal-yellow {
+            fill: #FFD700;
+            opacity: 0.95;
+        }
+
+        .petal-yellow-light {
+            fill: #FFED4E;
+            opacity: 0.9;
+        }
+
+        .petal-yellow-dark {
+            fill: #FFC700;
+            opacity: 0.85;
+        }
+
+        .petal-green {
+            fill: #6BA87F;
+            opacity: 0.9;
+        }
+
+        .petal-center {
+            fill: #E6B800;
+            opacity: 1;
+        }
+
+        /* Animaciones de pétalos */
+        .petal-bloom {
+            animation: petalBloom 2.5s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        @keyframes petalBloom {
+            0%, 100% {
+                opacity: 0.85;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.08);
+            }
+        }
+
+        .petal-bloom:nth-child(1) { animation-delay: 0s; }
+        .petal-bloom:nth-child(2) { animation-delay: 0.15s; }
+        .petal-bloom:nth-child(3) { animation-delay: 0.3s; }
+        .petal-bloom:nth-child(4) { animation-delay: 0.45s; }
+        .petal-bloom:nth-child(5) { animation-delay: 0.6s; }
+        .petal-bloom:nth-child(6) { animation-delay: 0.75s; }
+        .petal-bloom:nth-child(7) { animation-delay: 0.9s; }
+        .petal-bloom:nth-child(8) { animation-delay: 1.05s; }
+
+        .center-glow {
+            animation: centerRadiate 2.5s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        @keyframes centerRadiate {
+            0%, 100% {
+                opacity: 0.9;
+                r: 12px;
+            }
+            50% {
+                opacity: 1;
+                r: 14px;
+            }
+        }
+
+        /* Frase bonita sobre las flores */
+        .flowers-greeting {
+            font-size: 18px;
+            color: var(--text-dark);
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            animation: textFloat 0.8s ease-out 0.1s forwards;
+            opacity: 0;
+            font-style: italic;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+        }
+
+        .letter-seal-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 120px;
+            height: 70px;
+            perspective: 1200px;
+            margin-bottom: 20px;
+            animation: sealAppear 1s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+
+        @keyframes sealAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .letter-envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #fef9f5 0%, #fefbf8 100%);
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 
+                        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(248, 180, 208, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .letter-envelope:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(248, 180, 208, 0.25),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        .letter-envelope::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 12px;
+            height: 80%;
+            background: linear-gradient(to right, 
+                rgba(248, 180, 208, 0.3), 
+                rgba(248, 180, 208, 0.1), 
+                transparent);
+            border-radius: 6px 0 0 6px;
+        }
+
+        .letter-envelope::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 12px;
+            height: 80%;
+            background: linear-gradient(to left, 
+                rgba(232, 213, 242, 0.3), 
+                rgba(232, 213, 242, 0.1), 
+                transparent);
+            border-radius: 0 6px 6px 0;
+        }
+
+        .letter-seal-container {
+            position: absolute;
+            width: 60%;
+            height: 80%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        /* Sello del corazón */
+        .heart-seal {
+            position: relative;
+            width: 55px;
+            height: 55px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-style: preserve-3d;
+        }
+
+        .letter-envelope:hover .heart-seal {
+            transform: scale(1.1);
+        }
+
+        .heart-seal svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 4px 8px rgba(248, 180, 208, 0.4));
+        }
+
+        /* Texto debajo de la carta */
+        .letter-text {
+            font-size: 16px;
+            color: var(--text-dark);
+            font-weight: 600;
+            letter-spacing: 2px;
+            font-style: italic;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+            animation: textFloat 0.8s ease-out 0.5s forwards;
+            opacity: 0;
+        }
+
+        @keyframes textFloat {
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Modal de la carta abierta */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeInModal 0.4s ease-out;
+        }
+
+        @keyframes fadeInModal {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Carta abierta */
+        .letter {
+            background: var(--light-cream);
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 520px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: letterSlideIn 0.5s ease-out;
+            padding: 0;
+            border: 2px solid rgba(248, 180, 208, 0.3);
+        }
+
+        @keyframes letterSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .letter-header {
+            background: linear-gradient(135deg, var(--primary-pink), var(--soft-purple));
+            padding: 35px 25px;
+            color: white;
+            border-radius: 13px 13px 0 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .letter-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer 3s infinite;
+            z-index: 0;
+        }
+
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        .letter-header h2 {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 8px;
+        }
+
+        .letter-header p {
+            font-size: 14px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .letter-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 38px;
+            height: 38px;
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .letter-close:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: rotate(90deg);
+        }
+
+        .letter-content {
+            padding: 40px 30px;
+            font-size: 16px;
+            line-height: 1.9;
+            color: var(--text-dark);
+            text-align: justify;
+            position: relative;
+            z-index: 1;
+        }
+
+        .letter-content p {
+            margin-bottom: 22px;
+            animation: textFadeIn 0.6s ease-out forwards;
+        }
+
+        .letter-content p:first-child {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary-pink);
+            margin-bottom: 25px;
+        }
+
+        .letter-content p:nth-child(1) { animation-delay: 0.1s; }
+        .letter-content p:nth-child(2) { animation-delay: 0.2s; }
+        .letter-content p:nth-child(3) { animation-delay: 0.3s; }
+        .letter-content p:nth-child(4) { animation-delay: 0.4s; }
+        .letter-content p:nth-child(5) { animation-delay: 0.5s; }
+        .letter-content p:nth-child(6) { animation-delay: 0.6s; }
+        .letter-content p:nth-child(7) { animation-delay: 0.7s; }
+        .letter-content p:nth-child(8) { animation-delay: 0.8s; }
+
+        @keyframes textFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .letter-content em {
+            color: var(--primary-pink);
+            font-style: italic;
+            font-weight: 700;
+        }
+
+        .letter-footer {
+            padding: 25px 30px;
+            border-top: 2px solid var(--lavender);
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(to bottom, transparent, rgba(248, 180, 208, 0.05));
+        }
+
+        .button-response {
+            padding: 10px 26px;
+            border: none;
+            border-radius: 22px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            min-width: auto;
+        }
+
+        .button-yes {
+            background: linear-gradient(135deg, var(--primary-pink), var(--soft-purple));
+            color: white;
+            box-shadow: 0 4px 15px rgba(248, 180, 208, 0.3);
+        }
+
+        .button-yes:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(248, 180, 208, 0.5);
+        }
+
+        .button-yes:active {
+            transform: translateY(0px);
+        }
+
+        .button-no {
+            background: transparent;
+            color: var(--text-dark);
+            border: 2px solid var(--lavender);
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .button-no:hover {
+            background: var(--lavender);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .button-no:active {
+            transform: translateY(0px);
+        }
+
+        .button-no.evasive {
+            position: fixed !important;
+            pointer-events: auto !important;
+        }
+
+        /* Mensajes finales mejorados */
+        .final-message {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            z-index: 50;
+            animation: messageAppear 0.8s ease-out forwards;
+        }
+
+        @keyframes messageAppear {
+            0% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .final-message p {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--text-dark);
+            font-weight: 500;
+            margin-bottom: 14px;
+            letter-spacing: 0.3px;
+        }
+
+        .final-message em {
+            color: var(--primary-pink);
+            font-style: italic;
+            font-weight: 700;
+        }
+
+        /* Mensaje NO */
+        .message-no {
+            background: linear-gradient(135deg, rgba(248, 180, 208, 0.08), rgba(232, 213, 242, 0.05));
+            padding: 18px 20px;
+            border-radius: 14px;
+            border-left: 3px solid var(--primary-pink);
+            box-shadow: 0 8px 32px rgba(248, 180, 208, 0.08),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(248, 180, 208, 0.15);
+        }
+
+        .message-no::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(248, 180, 208, 0.02) 100%);
+            pointer-events: none;
+        }
+
+        .message-no .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .message-no .title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary-pink);
+            margin-bottom: 8px;
+            letter-spacing: 0.6px;
+        }
+
+        /* Mensaje SÍ */
+        .message-yes {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(248, 180, 208, 0.05));
+            padding: 18px 20px;
+            border-radius: 14px;
+            border-left: 3px solid var(--gold-accent);
+            box-shadow: 0 8px 32px rgba(212, 175, 55, 0.08),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            animation: yesGlow 2s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .message-yes::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(212, 175, 55, 0.02) 100%);
+            pointer-events: none;
+        }
+
+        .message-yes .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes yesGlow {
+            0%, 100% {
+                box-shadow: 0 8px 32px rgba(212, 175, 55, 0.08),
+                            inset 0 1px 0 rgba(255, 255, 255, 0.6),
+                            0 0 0 0 rgba(212, 175, 55, 0.05);
+            }
+            50% {
+                box-shadow: 0 8px 32px rgba(212, 175, 55, 0.12),
+                            inset 0 1px 0 rgba(255, 255, 255, 0.6),
+                            0 0 20px 4px rgba(212, 175, 55, 0.05);
+            }
+        }
+
+        .message-yes .title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--gold-accent);
+            margin-bottom: 8px;
+            letter-spacing: 0.6px;
+        }
+
+        /* Responsividad móvil */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+                min-height: auto;
+                padding-top: 60px;
+                padding-bottom: 60px;
+            }
+
+            .flowers-container {
+                max-width: 280px;
+                margin-bottom: 15px;
+            }
+
+            .flowers-bouquet {
+                max-width: 240px;
+            }
+
+            .letter-seal-wrapper {
+                max-width: 180px;
+                height: 200px;
+                margin-bottom: 16px;
+            }
+
+            .heart-seal {
+                width: 48px;
+                height: 48px;
+            }
+
+            .letter-text {
+                font-size: 15px;
+                letter-spacing: 1.5px;
+            }
+
+            .letter {
+                max-height: 85vh;
+                border-radius: 12px;
+            }
+
+            .letter-header {
+                padding: 28px 20px;
+            }
+
+            .letter-header h2 {
+                font-size: 22px;
+            }
+
+            .letter-header p {
+                font-size: 12px;
+            }
+
+            .letter-content {
+                padding: 28px 20px;
+                font-size: 15px;
+                line-height: 1.75;
+            }
+
+            .letter-content p:first-child {
+                font-size: 16px;
+            }
+
+            .letter-footer {
+                padding: 20px;
+                gap: 10px;
+            }
+
+            .button-response {
+                padding: 9px 22px;
+                font-size: 13px;
+            }
+
+            .final-message {
+                bottom: 30px;
+                max-width: 380px;
+            }
+
+            .final-message p {
+                font-size: 14px;
+                margin-bottom: 12px;
+            }
+
+            .message-no,
+            .message-yes {
+                padding: 18px 16px;
+            }
+
+            .message-no .title,
+            .message-yes .title {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 12px;
+                padding-top: 50px;
+                padding-bottom: 50px;
+            }
+
+            .flowers-container {
+                max-width: 240px;
+                margin-bottom: 12px;
+            }
+
+            .flowers-bouquet {
+                max-width: 200px;
+            }
+
+            .letter-seal-wrapper {
+                max-width: 160px;
+                height: 180px;
+                margin-bottom: 14px;
+            }
+
+            .heart-seal {
+                width: 42px;
+                height: 42px;
+            }
+
+            .letter-text {
+                font-size: 13px;
+                letter-spacing: 1px;
+            }
+
+            .letter-header h2 {
+                font-size: 20px;
+                letter-spacing: 0.8px;
+            }
+
+            .letter-content {
+                padding: 24px 18px;
+                font-size: 14px;
+                line-height: 1.7;
+                text-align: left;
+            }
+
+            .letter-content p:first-child {
+                font-size: 15px;
+            }
+
+            .letter-footer {
+                padding: 18px;
+                gap: 8px;
+            }
+
+            .button-response {
+                padding: 8px 18px;
+                font-size: 12px;
+            }
+
+            .final-message {
+                bottom: 20px;
+                max-width: 90%;
+            }
+
+            .final-message p {
+                font-size: 13px;
+                margin-bottom: 10px;
+            }
+
+            .message-no,
+            .message-yes {
+                padding: 16px 14px;
+                border-radius: 10px;
+            }
+
+            .message-no .title,
+            .message-yes .title {
+                font-size: 13px;
+                margin-bottom: 7px;
+            }
+
+            .music-control {
+                top: 12px;
+                right: 12px;
+                width: 44px;
+                height: 44px;
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .flowers-container {
+                max-width: 220px;
+            }
+
+            .flowers-bouquet {
+                max-width: 180px;
+            }
+
+            .letter-seal-wrapper {
+                max-width: 150px;
+                height: 170px;
+            }
+
+            .heart-seal {
+                width: 38px;
+                height: 38px;
+            }
+
+            .letter-text {
+                font-size: 11px;
+                letter-spacing: 0.8px;
+            }
+
+            .flowers-greeting {
+                font-size: 16px;
+            }
+
+            .letter-header h2 {
+                font-size: 18px;
+            }
+
+            .final-message {
+                max-width: 85%;
+            }
+
+            .final-message p {
+                font-size: 12px;
+            }
+        }
+
+        /* Scroll styling */
+        .letter::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .letter::-webkit-scrollbar-track {
+            background: var(--rose-light);
+            border-radius: 10px;
+        }
+
+        .letter::-webkit-scrollbar-thumb {
+            background: var(--primary-pink);
+            border-radius: 10px;
+        }
+
+        .letter::-webkit-scrollbar-thumb:hover {
+            background: var(--soft-purple);
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles de fondo -->
+    <div id="particlesContainer"></div>
+
+    <!-- Control de música -->
+    <div class="music-control" id="musicControl" title="Reproducir música">
+        <span class="music-control-icon">🎵</span>
+    </div>
+
+    <!-- Audio element -->
+    <audio id="backgroundMusic" loop></audio>
+
+    <!-- Contenedor principal -->
+    <div class="container">
+        <div class="flowers-wrapper">
+            <!-- Frase bonita -->
+            <div class="flowers-greeting">Eres especial para mí</div>
+
+            <!-- Contenedor de flores -->
+            <div class="flowers-container">
+                <!-- Ramo de flores SVG elaborado -->
+                <svg class="flowers-bouquet" viewBox="0 0 250 320" xmlns="http://www.w3.org/2000/svg">
+                    <!-- PRADO DE FLORES PEQUEÑAS DE FONDO -->
+                    <g id="flower-meadow" opacity="0.7">
+                        <g transform="translate(20, 280)">
+                            <circle class="petal petal-yellow-dark" cx="0" cy="-6" r="3.5" opacity="0.7"/>
+                            <circle class="petal petal-yellow-dark" cx="5" cy="-3" r="3.5" opacity="0.7"/>
+                            <circle class="petal petal-yellow-dark" cx="0" cy="6" r="3.5" opacity="0.7"/>
+                            <circle class="petal petal-yellow-dark" cx="-5" cy="-3" r="3.5" opacity="0.7"/>
+                            <circle class="petal petal-center" cx="0" cy="0" r="2.5"/>
+                        </g>
+                        
+                        <g transform="translate(60, 290)">
+                            <circle class="petal petal-yellow-light" cx="0" cy="-5" r="3" opacity="0.8"/>
+                            <circle class="petal petal-yellow-light" cx="4" cy="-2.5" r="3" opacity="0.8"/>
+                            <circle class="petal petal-yellow-light" cx="0" cy="5" r="3" opacity="0.8"/>
+                            <circle class="petal petal-yellow-light" cx="-4" cy="-2.5" r="3" opacity="0.8"/>
+                            <circle class="petal petal-center" cx="0" cy="0" r="2"/>
+                        </g>
+                        
+                        <g transform="translate(100, 300)">
+                            <circle class="petal petal-yellow-dark" cx="0" cy="-6" r="3.5" opacity="0.7"/>
+                            <circle class="petal petal-yellow-dark" cx="5" cy="-3" r="3.5" opacity="0.7"/>
+                            <circle class="petal petal-yellow-dark" cx="0" cy="6" r="3.5" opacity="0.7"/>
+                            <circle class="petal petal-yellow-dark" cx="-5" cy="-3" r="3.5" opacity="0.7"/>
+                            <circle class="petal petal-center" cx="0" cy="0" r="2.5"/>
+                        </g>
+                        
+                        <g transform="translate(150, 285)">
+                            <circle class="petal petal-yellow-light" cx="0" cy="-5" r="3" opacity="0.8"/>
+                            <circle class="petal petal-yellow-light" cx="4" cy="-2.5" r="3" opacity="0.8"/>
+                            <circle class="petal petal-yellow-light" cx="0" cy="5" r="3" opacity="0.8"/>
+                            <circle class="petal petal-yellow-light" cx="-4" cy="-2.5" r="3" opacity="0.8"/>
+                            <circle class="petal petal-center" cx="0" cy="0" r="2"/>
+                        </g>
+                        
+                        <g transform="translate(200, 295)">
+                            <circle class="petal petal-yellow-dark" cx="0" cy="-6" r="3.5" opacity="0.7"/>
+                            <circle class="petal petal-yellow-dark" cx="5" cy="-3" r="3.5" opacity="0.7"/>
+                            <circle class="petal petal-yellow-dark" cx="0" cy="6" r="3.5" opacity="0.7"/>
+                            <circle class="petal petal-yellow-dark" cx="-5" cy="-3" r="3.5" opacity="0.7"/>
+                            <circle class="petal petal-center" cx="0" cy="0" r="2.5"/>
+                        </g>
+
+                        <g transform="translate(40, 305)">
+                            <circle class="petal petal-yellow-light" cx="0" cy="-5" r="3" opacity="0.8"/>
+                            <circle class="petal petal-yellow-light" cx="4" cy="-2.5" r="3" opacity="0.8"/>
+                            <circle class="petal petal-yellow-light" cx="0" cy="5" r="3" opacity="0.8"/>
+                            <circle class="petal petal-yellow-light" cx="-4" cy="-2.5" r="3" opacity="0.8"/>
+                            <circle class="petal petal-center" cx="0" cy="0" r="2"/>
+                        </g>
+
+                        <g transform="translate(180, 310)">
+                            <circle class="petal petal-yellow-dark" cx="0" cy="-6" r="3.5" opacity="0.7"/>
+                            <circle class="petal petal-yellow-dark" cx="5" cy="-3" r="3.5" opacity="0.7"/>
+                            <circle class="petal petal-yellow-dark" cx="0" cy="6" r="3.5" opacity="0.7"/>
+                            <circle class="petal petal-yellow-dark" cx="-5" cy="-3" r="3.5" opacity="0.7"/>
+                            <circle class="petal petal-center" cx="0" cy="0" r="2.5"/>
+                        </g>
+
+                        <line x1="20" y1="280" x2="20" y2="300" stroke="#6BA87F" stroke-width="1" opacity="0.6"/>
+                        <line x1="60" y1="290" x2="60" y2="310" stroke="#6BA87F" stroke-width="1" opacity="0.6"/>
+                        <line x1="100" y1="300" x2="100" y2="318" stroke="#6BA87F" stroke-width="1" opacity="0.6"/>
+                        <line x1="150" y1="285" x2="150" y2="305" stroke="#6BA87F" stroke-width="1" opacity="0.6"/>
+                        <line x1="200" y1="295" x2="200" y2="315" stroke="#6BA87F" stroke-width="1" opacity="0.6"/>
+                        <line x1="40" y1="305" x2="40" y2="320" stroke="#6BA87F" stroke-width="1" opacity="0.6"/>
+                        <line x1="180" y1="310" x2="180" y2="318" stroke="#6BA87F" stroke-width="1" opacity="0.6"/>
+                    </g>
+
+                    <!-- TALLOS Y HOJAS -->
+                    <g id="stems">
+                        <path d="M 125 320 Q 120 260 120 200 Q 120 160 125 100" stroke="#5a7f5f" stroke-width="3" fill="none" opacity="0.8"/>
+                        <path d="M 125 320 Q 100 280 85 220" stroke="#6ba87f" stroke-width="2.5" fill="none" opacity="0.7"/>
+                        <path d="M 125 320 Q 150 280 165 220" stroke="#6ba87f" stroke-width="2.5" fill="none" opacity="0.7"/>
+                    </g>
+
+                    <!-- HOJAS -->
+                    <g id="leaves">
+                        <path d="M 110 260 Q 95 240 85 200 Q 90 220 100 240 Q 110 260 110 260" fill="#6BA87F" opacity="0.85"/>
+                        <path d="M 140 260 Q 155 240 165 200 Q 160 220 150 240 Q 140 260 140 260" fill="#6BA87F" opacity="0.85"/>
+                        <path d="M 115 220 Q 100 210 90 195 Q 95 207 107 220" fill="#7CB896" opacity="0.8"/>
+                        <path d="M 135 220 Q 150 210 160 195 Q 155 207 143 220" fill="#7CB896" opacity="0.8"/>
+                        <ellipse cx="95" cy="280" rx="8" ry="20" fill="#6BA87F" opacity="0.75" transform="rotate(-35 95 280)"/>
+                        <ellipse cx="155" cy="280" rx="8" ry="20" fill="#6BA87F" opacity="0.75" transform="rotate(35 155 280)"/>
+                    </g>
+
+                    <!-- FLOR CENTRAL GRANDE -->
+                    <g id="main-flower" transform="translate(125, 80)">
+                        <ellipse class="petal petal-bloom petal-yellow-dark" cx="0" cy="-32" rx="16" ry="24" opacity="0.9"/>
+                        <ellipse class="petal petal-bloom petal-yellow-dark" cx="28" cy="-16" rx="16" ry="24" transform="rotate(45)" opacity="0.9"/>
+                        <ellipse class="petal petal-bloom petal-yellow-dark" cx="32" cy="0" rx="16" ry="24" transform="rotate(90)" opacity="0.9"/>
+                        <ellipse class="petal petal-bloom petal-yellow-dark" cx="28" cy="16" rx="16" ry="24" transform="rotate(135)" opacity="0.9"/>
+                        <ellipse class="petal petal-bloom petal-yellow-dark" cx="0" cy="32" rx="16" ry="24" transform="rotate(180)" opacity="0.9"/>
+                        <ellipse class="petal petal-bloom petal-yellow-dark" cx="-28" cy="16" rx="16" ry="24" transform="rotate(225)" opacity="0.9"/>
+                        <ellipse class="petal petal-bloom petal-yellow-dark" cx="-32" cy="0" rx="16" ry="24" transform="rotate(270)" opacity="0.9"/>
+                        <ellipse class="petal petal-bloom petal-yellow-dark" cx="-28" cy="-16" rx="16" ry="24" transform="rotate(315)" opacity="0.9"/>
+
+                        <ellipse class="petal petal-bloom petal-yellow" cx="0" cy="-24" rx="13" ry="20" opacity="0.92"/>
+                        <ellipse class="petal petal-bloom petal-yellow" cx="17" cy="-17" rx="13" ry="20" transform="rotate(45)" opacity="0.92"/>
+                        <ellipse class="petal petal-bloom petal-yellow" cx="24" cy="0" rx="13" ry="20" transform="rotate(90)" opacity="0.92"/>
+                        <ellipse class="petal petal-bloom petal-yellow" cx="17" cy="17" rx="13" ry="20" transform="rotate(135)" opacity="0.92"/>
+                        <ellipse class="petal petal-bloom petal-yellow" cx="0" cy="24" rx="13" ry="20" transform="rotate(180)" opacity="0.92"/>
+                        <ellipse class="petal petal-bloom petal-yellow" cx="-17" cy="17" rx="13" ry="20" transform="rotate(225)" opacity="0.92"/>
+                        <ellipse class="petal petal-bloom petal-yellow" cx="-24" cy="0" rx="13" ry="20" transform="rotate(270)" opacity="0.92"/>
+                        <ellipse class="petal petal-bloom petal-yellow" cx="-17" cy="-17" rx="13" ry="20" transform="rotate(315)" opacity="0.92"/>
+
+                        <ellipse class="petal petal-bloom petal-yellow-light" cx="0" cy="-16" rx="11" ry="16" opacity="0.95"/>
+                        <ellipse class="petal petal-bloom petal-yellow-light" cx="11" cy="-11" rx="11" ry="16" transform="rotate(45)" opacity="0.95"/>
+                        <ellipse class="petal petal-bloom petal-yellow-light" cx="16" cy="0" rx="11" ry="16" transform="rotate(90)" opacity="0.95"/>
+                        <ellipse class="petal petal-bloom petal-yellow-light" cx="11" cy="11" rx="11" ry="16" transform="rotate(135)" opacity="0.95"/>
+                        <ellipse class="petal petal-bloom petal-yellow-light" cx="0" cy="16" rx="11" ry="16" transform="rotate(180)" opacity="0.95"/>
+                        <ellipse class="petal petal-bloom petal-yellow-light" cx="-11" cy="11" rx="11" ry="16" transform="rotate(225)" opacity="0.95"/>
+                        <ellipse class="petal petal-bloom petal-yellow-light" cx="-16" cy="0" rx="11" ry="16" transform="rotate(270)" opacity="0.95"/>
+                        <ellipse class="petal petal-bloom petal-yellow-light" cx="-11" cy="-11" rx="11" ry="16" transform="rotate(315)" opacity="0.95"/>
+
+                        <circle class="petal center-glow petal-center" cx="0" cy="0" r="12"/>
+                    </g>
+
+                    <!-- FLORES SECUNDARIAS -->
+                    <g id="left-flower" transform="translate(75, 140)">
+                        <ellipse class="petal petal-bloom petal-yellow-dark" cx="0" cy="-20" rx="12" ry="18" opacity="0.85"/>
+                        <ellipse class="petal petal-bloom petal-yellow-dark" cx="17" cy="-10" rx="12" ry="18" transform="rotate(90)" opacity="0.85"/>
+                        <ellipse class="petal petal-bloom petal-yellow-dark" cx="0" cy="20" rx="12" ry="18" transform="rotate(180)" opacity="0.85"/>
+                        <ellipse class="petal petal-bloom petal-yellow-dark" cx="-17" cy="-10" rx="12" ry="18" transform="rotate(270)" opacity="0.85"/>
+                        <ellipse class="petal petal-bloom petal-yellow-dark" cx="12" cy="-12" rx="12" ry="18" transform="rotate(45)" opacity="0.85"/>
+                        <ellipse class="petal petal-bloom petal-yellow-dark" cx="12" cy="12" rx="12" ry="18" transform="rotate(135)" opacity="0.85"/>
+                        <ellipse class="petal petal-bloom petal-yellow-dark" cx="-12" cy="12" rx="12" ry="18" transform="rotate(225)" opacity="0.85"/>
+                        <ellipse class="petal petal-bloom petal-yellow-dark" cx="-12" cy="-12" rx="12" ry="18" transform="rotate(315)" opacity="0.85"/>
+
+                        <ellipse class="petal petal-bloom petal-yellow" cx="0" cy="-14" rx="9" ry="14" opacity="0.9"/>
+                        <ellipse class="petal petal-bloom petal-yellow" cx="12" cy="-7" rx="9" ry="14" transform="rotate(90)" opacity="0.9"/>
+                        <ellipse class="petal petal-bloom petal-yellow" cx="0" cy="14" rx="9" ry="14" transform="rotate(180)" opacity="0.9"/>
+                        <ellipse class="petal petal-bloom petal-yellow" cx="-12" cy="-7" rx="9" ry="14" transform="rotate(270)" opacity="0.9"/>
+                        <ellipse class="petal petal-bloom petal-yellow" cx="10" cy="-10" rx="9" ry="14" transform="rotate(45)" opacity="0.9"/>
+                        <ellipse class="petal petal-bloom petal-yellow" cx="10" cy="10" rx="9" ry="14" transform="rotate(135)" opacity="0.9"/>
+                        <ellipse class="petal petal-bloom petal-yellow" cx="-10" cy="10" rx="9" ry="14" transform="rotate(225)" opacity="0.9"/>
+                        <ellipse class="petal petal-bloom petal-yellow" cx="-10" cy="-10" rx="9" ry="14" transform="rotate(315)" opacity="0.9"/>
+
+                        <circle class="petal center-glow petal-center" cx="0" cy="0" r="8"/>
+                    </g>
+
+                    <g id="right-flower" transform="translate(175, 140)">
+                        <ellipse class="petal petal-bloom petal-yellow-dark" cx="0" cy="-20" rx="12" ry="18" opacity="0.85"/>
+                        <ellipse class="petal petal-bloom petal-yellow-dark" cx="17" cy="-10" rx="12" ry="18" transform="rotate(90)" opacity="0.85"/>
+                        <ellipse class="petal petal-bloom petal-yellow-dark" cx="0" cy="20" rx="12" ry="18" transform="rotate(180)" opacity="0.85"/>
+                        <ellipse class="petal petal-bloom petal-yellow-dark" cx="-17" cy="-10" rx="12" ry="18" transform="rotate(270)" opacity="0.85"/>
+                        <ellipse class="petal petal-bloom petal-yellow-dark" cx="12" cy="-12" rx="12" ry="18" transform="rotate(45)" opacity="0.85"/>
+                        <ellipse class="petal petal-bloom petal-yellow-dark" cx="12" cy="12" rx="12" ry="18" transform="rotate(135)" opacity="0.85"/>
+                        <ellipse class="petal petal-bloom petal-yellow-dark" cx="-12" cy="12" rx="12" ry="18" transform="rotate(225)" opacity="0.85"/>
+                        <ellipse class="petal petal-bloom petal-yellow-dark" cx="-12" cy="-12" rx="12" ry="18" transform="rotate(315)" opacity="0.85"/>
+
+                        <ellipse class="petal petal-bloom petal-yellow" cx="0" cy="-14" rx="9" ry="14" opacity="0.9"/>
+                        <ellipse class="petal petal-bloom petal-yellow" cx="12" cy="-7" rx="9" ry="14" transform="rotate(90)" opacity="0.9"/>
+                        <ellipse class="petal petal-bloom petal-yellow" cx="0" cy="14" rx="9" ry="14" transform="rotate(180)" opacity="0.9"/>
+                        <ellipse class="petal petal-bloom petal-yellow" cx="-12" cy="-7" rx="9" ry="14" transform="rotate(270)" opacity="0.9"/>
+                        <ellipse class="petal petal-bloom petal-yellow" cx="10" cy="-10" rx="9" ry="14" transform="rotate(45)" opacity="0.9"/>
+                        <ellipse class="petal petal-bloom petal-yellow" cx="10" cy="10" rx="9" ry="14" transform="rotate(135)" opacity="0.9"/>
+                        <ellipse class="petal petal-bloom petal-yellow" cx="-10" cy="10" rx="9" ry="14" transform="rotate(225)" opacity="0.9"/>
+                        <ellipse class="petal petal-bloom petal-yellow" cx="-10" cy="-10" rx="9" ry="14" transform="rotate(315)" opacity="0.9"/>
+
+                        <circle class="petal center-glow petal-center" cx="0" cy="0" r="8"/>
+                    </g>
+
+                    <!-- FLORES PEQUEÑAS -->
+                    <g id="small-flowers">
+                        <g transform="translate(90, 180)">
+                            <circle class="petal petal-yellow-dark" cx="0" cy="-10" r="6" opacity="0.8"/>
+                            <circle class="petal petal-yellow-dark" cx="8" cy="-5" r="6" opacity="0.8"/>
+                            <circle class="petal petal-yellow-dark" cx="0" cy="10" r="6" opacity="0.8"/>
+                            <circle class="petal petal-yellow-dark" cx="-8" cy="-5" r="6" opacity="0.8"/>
+                            <circle class="petal petal-center" cx="0" cy="0" r="5"/>
+                        </g>
+                        
+                        <g transform="translate(160, 180)">
+                            <circle class="petal petal-yellow-dark" cx="0" cy="-10" r="6" opacity="0.8"/>
+                            <circle class="petal petal-yellow-dark" cx="8" cy="-5" r="6" opacity="0.8"/>
+                            <circle class="petal petal-yellow-dark" cx="0" cy="10" r="6" opacity="0.8"/>
+                            <circle class="petal petal-yellow-dark" cx="-8" cy="-5" r="6" opacity="0.8"/>
+                            <circle class="petal petal-center" cx="0" cy="0" r="5"/>
+                        </g>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Carta elegante sellada -->
+            <div class="letter-seal-wrapper" id="letterSealWrapper">
+                <div class="letter-envelope" id="letterEnvelope">
+                    <div class="letter-seal-container">
+                        <div class="heart-seal" id="heartSeal">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#f8b4d0;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#e8d5f2;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M50,85 C20,70 5,55 5,40 C5,25 15,15 25,15 C35,15 45,25 50,35 C55,25 65,15 75,15 C85,15 95,25 95,40 C95,55 80,70 50,85 Z" 
+                                      fill="url(#heartGradient)" 
+                                      stroke="rgba(248, 180, 208, 0.5)" 
+                                      stroke-width="1.5"
+                                      filter="drop-shadow(0 2px 4px rgba(248, 180, 208, 0.3))"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="letter-text">Querida dama, es para ti</div>
+        </div>
+    </div>
+
+    <!-- Modal de la carta abierta -->
+    <div class="modal" id="letterModal">
+        <div class="letter" id="letterContent">
+            <div class="letter-header">
+                <div class="letter-header-shimmer"></div>
+                <button class="letter-close" id="closeLetterBtn">✕</button>
+                <h2>Para ti, Liliana</h2>
+                <p>Con todo mi corazón</p>
+            </div>
+
+            <div class="letter-content">
+                <p>Liliana,</p>
+
+                <p>Quiero que sepas que he estado pensando en todo lo que pasó, y me doy cuenta de lo tonto que fui. <em>No invitarte</em> fue un error que pesa en mi pecho más de lo que imaginas. Lo acepto completamente, sin excusas que fui un estúpido, y lo siento profundamente.</p>
+
+                <p>Pero lo importante es que <em>quiero enmendar</em> esos errores. Quiero hacerlo porque tú me importas, importas demasiado. Cuando pensé en jugar Overwatch, no era solo por jugar. Era porque <em>tú juegas</em>, y mi único deseo era poder pasar tiempo contigo. No me importa si vienen más personas a rellenar el equipo, porque lo que realmente quiero es estar ahí, aunque sea unos ratos, viéndote jugar, escuchando tus comentarios, siendo parte de tu momento.</p>
+
+                <p>Aunque tenga que dejar de estudiar o pasar tiempo con mi familia, yo <em>elegiría estar contigo</em>, Liliana. Porque te quiero, aunque sea muy tonto con muchas cosas. Y eso es lo que me duele más: saber que no siempre entiendo las cosas como debería, pero lo intento. Y no quiero parar de intentar por algo que realmente quiero. <em>Yo te quiero.</em></p>
+
+                <p>El estar mal contigo, por más mínimo que fuera, me dejó un mal sabor de boca. Es por eso que me interesa en verdad preguntar si puedo jugar solo para convivir contigo un momento más, porque la actividad no me importa tanto como el compartir un tiempo contigo, sea viendo algo, jugando, o simplemente existiendo en el mismo espacio que tú.</p>
+
+                <p>Lamento ser un estúpido que no siempre parece entender las cosas. Pero te lo prometo, lo intento, y solo quiero preguntarte si podría estar ahí también pues la actividad es lo de menos.</p>
+
+                <p>Disculpame, Liliana. Aunque a veces digas que todos te odian, yo <em>no podría odiarte</em>. Aunque intentara, no podría. Te adoro. Con toda la sinceridad de mi corazón, <em>te adoro.</em></p>
+
+                <p>¿Podrías perdonarme?</p>
+            </div>
+
+            <div class="letter-footer">
+                <button class="button-response button-yes" id="yesBtn">Sí</button>
+                <button class="button-response button-no" id="noBtn">No</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const MUSIC_URL = 'Por Eso Canto.mp3';
+        
+        const audioElement = document.getElementById('backgroundMusic');
+        const musicControl = document.getElementById('musicControl');
+        let musicPlaying = false;
+
+        audioElement.src = MUSIC_URL;
+        audioElement.volume = 0.3;
+
+        musicControl.addEventListener('click', () => {
+            if (!musicPlaying) {
+                audioElement.play().catch(err => console.log('Error al reproducir música:', err));
+                musicControl.classList.add('playing');
+                musicPlaying = true;
+            } else {
+                audioElement.pause();
+                musicControl.classList.remove('playing');
+                musicPlaying = false;
+            }
+        });
+
+        function playMusicOnLetter() {
+            if (!musicPlaying) {
+                audioElement.play().catch(err => console.log('Error al reproducir música:', err));
+                musicControl.classList.add('playing');
+                musicPlaying = true;
+            }
+        }
+
+        function createParticles() {
+            const container = document.getElementById('particlesContainer');
+            const particleCount = window.innerWidth < 600 ? 20 : 40;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 4 + 2;
+                const left = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = Math.random() * 10 + 10;
+                
+                particle.style.left = left + '%';
+                particle.style.top = '-10px';
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.animation = `float ${duration}s infinite linear`;
+                particle.style.animationDelay = delay + 's';
+                
+                particle.innerHTML = `<div style="width: ${size}px; height: ${size}px; background: radial-gradient(circle, rgba(248, 180, 208, 0.8), rgba(248, 180, 208, 0)); border-radius: 50%;"></div>`;
+                
+                container.appendChild(particle);
+            }
+        }
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                to {
+                    transform: translateY(100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        const modal = document.getElementById('letterModal');
+        const letterEnvelope = document.getElementById('letterEnvelope');
+        const heartSeal = document.getElementById('heartSeal');
+        const closeBtn = document.getElementById('closeLetterBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const container = document.querySelector('.container');
+
+        function playSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                const notes = [
+                    { freq: 523.25, time: 0.2 },
+                    { freq: 659.25, time: 0.2 },
+                    { freq: 783.99, time: 0.4 }
+                ];
+
+                let currentTime = audioContext.currentTime;
+
+                notes.forEach(note => {
+                    const oscillator = audioContext.createOscillator();
+                    const gain = audioContext.createGain();
+
+                    oscillator.frequency.value = note.freq;
+                    oscillator.type = 'sine';
+
+                    gain.gain.setValueAtTime(0.3, currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, currentTime + note.time);
+
+                    oscillator.connect(gain);
+                    gain.connect(audioContext.destination);
+
+                    oscillator.start(currentTime);
+                    oscillator.stop(currentTime + note.time);
+
+                    currentTime += note.time;
+                });
+            } catch (e) {
+                console.log('Error al crear sonido:', e);
+            }
+        }
+
+        letterEnvelope.addEventListener('click', () => {
+            modal.classList.add('active');
+            playSound();
+            playMusicOnLetter();
+        });
+
+        heartSeal.addEventListener('click', (e) => {
+            e.stopPropagation();
+            modal.classList.add('active');
+            playSound();
+            playMusicOnLetter();
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+        let noClickAttempts = 0;
+        const MAX_EVASIONS = 30;
+
+        function moveButtonRandomly(button) {
+            const randomX = Math.random() * (window.innerWidth - 150);
+            const randomY = Math.random() * (window.innerHeight - 150);
+            
+            button.style.left = randomX + 'px';
+            button.style.top = randomY + 'px';
+            button.classList.add('evasive');
+        }
+
+        noBtn.addEventListener('mouseover', (e) => {
+            if (noClickAttempts < MAX_EVASIONS) {
+                moveButtonRandomly(noBtn);
+                noClickAttempts++;
+            }
+        });
+
+        noBtn.addEventListener('click', (e) => {
+            if (noClickAttempts < MAX_EVASIONS) {
+                e.preventDefault();
+                e.stopPropagation();
+                moveButtonRandomly(noBtn);
+                noClickAttempts++;
+                return false;
+            }
+            
+            noBtn.classList.remove('evasive');
+            noBtn.style.left = 'auto';
+            noBtn.style.top = 'auto';
+            noBtn.style.position = 'relative';
+            
+            modal.classList.remove('active');
+            
+            setTimeout(() => {
+                const existingMsgNo = document.getElementById('finalMessageNo');
+                if (existingMsgNo) existingMsgNo.remove();
+                
+                const existingMsgYes = document.getElementById('finalMessageYes');
+                if (existingMsgYes) existingMsgYes.remove();
+                
+                const messageNo = document.createElement('div');
+                messageNo.className = 'final-message message-no';
+                messageNo.id = 'finalMessageNo';
+                messageNo.innerHTML = `
+                    <div class="content">
+                        <div class="title">Aún así...</div>
+                        <p>Te quiero de todas formas, puedes odiarme... Pero yo <em>no podría odiarte</em>. Aunque intentara, no podría. Te adoro demasiado en verdad, Liliana.</p>
+                        <p style="font-size: 13px; color: var(--primary-pink); margin-top: 10px; font-weight: 600;">Siempre estaré aquí</p>
+                    </div>
+                `;
+                container.appendChild(messageNo);
+
+                setTimeout(() => {
+                    messageNo.style.animation = 'fadeOut 0.5s ease-out forwards';
+                    setTimeout(() => messageNo.remove(), 500);
+                }, 6000);
+                
+                // Resetear el contador para la próxima vez
+                noClickAttempts = 0;
+            }, 300);
+        });
+
+        // ================= BOTÓN SÍ =================
+        yesBtn.addEventListener('click', () => {
+            modal.classList.remove('active');
+            
+            setTimeout(() => {
+                const existingMsgYes = document.getElementById('finalMessageYes');
+                if (existingMsgYes) existingMsgYes.remove();
+                
+                const existingMsgNo = document.getElementById('finalMessageNo');
+                if (existingMsgNo) existingMsgNo.remove();
+                
+                const messageYes = document.createElement('div');
+                messageYes.className = 'final-message message-yes';
+                messageYes.id = 'finalMessageYes';
+                messageYes.innerHTML = `
+                    <div class="content">
+                        <div class="title">¡Lo Sabía!</div>
+                        <p>Mañana quiero robarte para mí, a las 5 según tu hora. Veremos una película, yo transmitiré todo.</p>
+                        <p style="margin-top: 12px; font-size: 15px; color: var(--gold-accent); font-weight: 700;">Y quiero estar contigo, <em>Liliana</em>.</p>
+                    </div>
+                `;
+                container.appendChild(messageYes);
+                createConfetti();
+
+                // Desaparecer después de 8 segundos
+                setTimeout(() => {
+                    messageYes.style.animation = 'fadeOut 0.5s ease-out forwards';
+                    setTimeout(() => messageYes.remove(), 500);
+                }, 8000);
+            }, 300);
+        });
+
+        function createConfetti() {
+            const colors = [
+                { rgb: '248, 180, 208', name: 'pink' },
+                { rgb: '232, 213, 242', name: 'purple' },
+                { rgb: '212, 175, 55', name: 'gold' }
+            ];
+            
+            for (let i = 0; i < 40; i++) {
+                const confetti = document.createElement('div');
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const left = Math.random() * 100;
+                const delay = Math.random() * 0.5;
+                const duration = Math.random() * 2.5 + 2;
+
+                confetti.style.position = 'fixed';
+                confetti.style.left = left + '%';
+                confetti.style.top = '-10px';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.borderRadius = '50%';
+                confetti.style.background = 'rgb(' + color.rgb + ')';
+                confetti.style.zIndex = '60';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.boxShadow = '0 0 10px rgba(' + color.rgb + ', 0.5)';
+                confetti.style.animation = `float ${duration}s ease-out`;
+                confetti.style.animationDelay = delay + 's';
+
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), (duration + delay) * 1000);
+            }
+        }
+
+        const fadeOutStyle = document.createElement('style');
+        fadeOutStyle.textContent = `
+            @keyframes fadeOut {
+                to {
+                    opacity: 0;
+                    transform: translateX(-50%) translateY(20px);
+                }
+            }
+        `;
+        document.head.appendChild(fadeOutStyle);
+
+        document.addEventListener('DOMContentLoaded', createParticles);
+        
+        window.addEventListener('resize', () => {
+            const container = document.getElementById('particlesContainer');
+            if (container) {
+                container.innerHTML = '';
+                createParticles();
+            }
+        });
+    </script>
+</body>
+</html>
